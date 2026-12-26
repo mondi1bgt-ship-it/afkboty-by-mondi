@@ -1,0 +1,16 @@
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - shell: bash
+        run: |
+          pip install pyinstaller
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          f=$(ls *.py | head -n1)
+          pyinstaller --onefile --name AFKBoty "$f"
+      - uses: actions/upload-artifact@v4
+        with: { name: AFKBoty, path: dist/AFKBoty.exe }
